@@ -1,0 +1,176 @@
+Good morning everyone.
+
+The main objective of our project is to develop and evaluate machine learning models that can accurately predict building energy consumption.
+The idea behind this is to support smart energy management and help reduce electricity usage by predicting how much energy a building will consume in advance.
+
+To start with, we downloaded the dataset that contained data from around five thousand buildings and over one hundred features.
+We then cleaned the dataset by removing irrelevant and redundant data to make sure our models would learn only from the useful information.
+
+Next, we applied nine different machine learning models to predict building energy consumption.
+These models included different types of regression algorithms so that we could compare their performances.
+
+After that, we used a feature selection technique called Mutual Information.
+This technique helped us find the most important features that actually contribute to predicting energy use.
+By reducing unnecessary features, we made the model faster, more efficient, and sometimes even more accurate.
+
+We then compared the results of the models before and after feature selection using two metrics — R-squared (R²) and Root Mean Square Error (RMSE).
+R² measures how accurate the model is, while RMSE tells us how much error it has.
+
+If you look at the right side of the slide, the diagram explains our workflow.
+On the left, we used the top 42 features directly.
+On the right, we selected features using the Mutual Information method.
+For both cases, we applied regression models, observed the results, compared their performance, and finally drew our conclusions.
+
+Overall, this process helped us identify which features are most important for predicting energy consumption and which models perform best.
+Our results can be useful for building smart systems that manage energy more efficiently and help save electricity in the future.
+
+Now moving on to the dataset overview.
+
+The dataset we used in this project was collected from the official British government website.
+It contains data for around five thousand buildings located across England and Wales, and it represents the 2024 energy performance data.
+
+In the original dataset, there were 108 features, but after cleaning and feature selection, we selected 42 relevant features that have a strong impact on predicting building energy consumption.
+
+Talking about the key features used —
+some of the most important ones include:
+
+Energy ratings, both current and potential,
+
+Building characteristics such as number of rooms, total floor area, and built form,
+
+Environmental impact factors,
+
+Details about heating, lighting, and hot water systems,
+and also
+
+Insulation and glazing details, which affect the energy efficiency of buildings.
+
+Before training our models, we performed several data preprocessing steps to ensure the dataset was clean and reliable.
+First, we removed duplicate entries to avoid biased learning.
+Next, we handled missing values carefully so that incomplete data wouldn’t affect our model accuracy.
+Finally, we eliminated outliers and irrelevant features, which helped improve the overall performance and stability of our models.
+
+So, after preprocessing, we had a clean and well-structured dataset with 42 meaningful features ready for model training.”
+“Now I’ll explain the different machine learning models we used in our project to predict building energy consumption.
+
+We experimented with a total of nine models, covering both simple linear and advanced non-linear techniques, to understand which one performs best for this dataset.
+
+Starting with the Linear Regression model —
+it assumes a simple linear relationship between the input features and the energy consumption.
+It’s easy to interpret and gives us a basic understanding of how features influence energy use.
+
+Next, we used Lasso Regression, which not only performs prediction but also helps with feature selection by shrinking less important coefficients toward zero.
+
+Then comes Ridge Regression, which is another linear model but focuses on preventing overfitting, ensuring the model performs well even on unseen data.
+
+Moving to non-linear models,
+we used a Decision Tree, which predicts values based on rule-based “if-then” conditions.
+It helps capture non-linear relationships in the data.
+
+To improve this further, we applied a Random Forest model, which combines multiple decision trees to make more accurate and stable predictions.
+
+We also used Gradient Boosting Regression, which builds trees sequentially — each new tree corrects the errors made by the previous one.
+This approach usually gives very strong predictive performance.
+
+Next is the K-Nearest Neighbors (or KNN) model, which makes predictions by looking at the most similar buildings in the dataset.
+It’s simple but effective for pattern recognition.
+
+We also tested Support Vector Regression (SVR), which finds the best boundary or margin that fits the data while minimizing prediction errors.
+
+Finally, we used a Multilayer Perceptron, or MLP, which is a type of neural network capable of learning complex and non-linear patterns in the data.
+“Now I’ll explain the feature selection process we used in our project.
+
+First of all, let’s understand why feature selection is important.
+In any dataset, not all features contribute equally to prediction.
+Some may be irrelevant or redundant, and keeping them can make the model more complex and slower.
+So, by applying feature selection, we can remove unnecessary features, make the model faster and simpler, improve prediction accuracy, and also reduce overfitting, which means the model will perform better on new unseen data.
+
+To select the best features, we used a technique called the Mutual Information method.
+This method measures how much information one feature gives us about the target variable — in our case, energy consumption.
+Unlike simple correlation, which only captures linear relationships, mutual information can capture both linear and non-linear relationships between features and the target.
+It assigns an importance score to each feature based on how strongly it is related to the target.
+That makes it more effective and reliable than basic correlation-based methods.
+
+Now talking about the selection process —
+we started with a total of 42 features after preprocessing.
+We then applied the mutual information method and calculated the importance score for each feature.
+Finally, we selected the features that had an MI score greater than 0.2.
+After this step, we obtained the 10 most important features, which were then used for training our machine learning models.
+
+So, by applying feature selection, we were able to focus only on the most influential features, making our models both efficient and more accurate.”
+Now moving on to the model performance after feature selection.
+
+After selecting the 10 most important features using the mutual information method, we re-trained all nine machine learning models using only these selected features.
+
+The goal here was to check how well the models perform when trained on fewer, but more relevant, features.
+This helps us understand whether reducing the number of features can make the models more efficient without losing accuracy.
+
+We used the same evaluation metrics as before —
+R², which measures how accurately the model predicts the actual energy consumption,
+and RMSE, which measures the average error in the predictions.
+
+Once we re-trained the models, we compared their performance with the earlier results obtained using the full set of 42 features.
+This comparison allowed us to analyze how feature reduction impacted model accuracy and stability.
+
+Interestingly, we found that some models, especially the simpler ones like Linear Regression and Ridge Regression, performed slightly better or stayed consistent after feature selection.
+This shows that removing irrelevant features actually helped them generalize better.
+For more complex models, like Random Forest and Gradient Boosting, the performance remained strong even with fewer features, indicating that they could capture the key relationships effectively.
+
+Overall, feature selection helped us make the models faster, easier to interpret, and in most cases, just as accurate — proving that a smaller set of high-quality features can deliver excellent results.”
+“Now let’s look at the comparison between using all features and using only the selected features.
+
+After applying feature selection, we wanted to see how much the model performance changed when we reduced the features from 42 to just 10.
+
+Starting with the performance impact —
+we observed that most models maintained almost the same accuracy even after feature reduction.
+The Multilayer Perceptron (MLP) and Gradient Boosting models continued to be the top performers, giving very high prediction accuracy.
+Interestingly, the K-Nearest Neighbors (KNN) model showed significant improvement after feature selection — since it works better when the dataset has fewer and more relevant features.
+The linear models, like Ridge and LASSO regression, also performed consistently well, showing that removing redundant features didn’t affect their results.
+
+Now, coming to the key observations —
+we achieved a 76% reduction in features, going from 42 down to 10, with almost no loss in accuracy.
+The training time decreased significantly because the models had to process much less data.
+Also, the model complexity was reduced, which made the overall system more efficient and easier to deploy.
+
+Talking about the system advantages,
+our models now train much faster and make predictions quickly.
+They also require less memory and storage, which is a major benefit for real-world applications or large-scale systems.
+
+Finally, the best strategy we found is to use the 10 selected features for production models.
+Among all, MLP and Gradient Boosting gave the best accuracy with reduced complexity.
+So, this confirms that feature selection is highly effective for this energy prediction task — improving both efficiency and performance.
+“Now I’ll discuss the best performing models and the key insights from our results.
+
+Among all the machine learning models we tested, the Multilayer Perceptron (MLP) achieved the highest R² value of 0.9812 and the lowest RMSE of 14.55, which clearly shows that it gave the most accurate predictions for building energy consumption.
+
+The Gradient Boosting model also showed consistently top performance across all evaluation metrics, making it another excellent choice for this task.
+What’s more interesting is that both models maintained their high accuracy even after we reduced the number of features from 42 to just 10 — proving that our feature selection method worked effectively.
+
+Talking about the impact of feature selection,
+we successfully reduced the dataset from 42 features to the 10 most important ones without losing model accuracy.
+This not only improved computational efficiency but also made the models faster and easier to deploy.
+We also noticed that the K-Nearest Neighbors (KNN) model showed significant improvement after feature selection — because it performs better with fewer, more meaningful features.
+
+Now, let’s look at some key insights from our analysis.
+First, complex models like MLP and Gradient Boosting deliver the best prediction accuracy, as they can capture non-linear relationships effectively.
+Second, feature selection greatly improves both model performance and efficiency, allowing us to work with smaller, cleaner datasets.
+We achieved around a 76% reduction in features with minimal loss in accuracy, which is a major advantage.
+Finally, ensemble methods like Random Forest and Gradient Boosting also proved to be robust, giving stable and reliable results across different experiments.
+
+So overall, our study shows that using MLP or Gradient Boosting with selected features is the best strategy for accurate and efficient energy consumption prediction.
+“Now let’s discuss the future work and recommendations based on our study.
+
+First, regarding model optimization, there are several ways we can improve performance even further.
+We can tune the hyperparameters of our models to get the best possible results.
+Another approach is to combine models using ensemble techniques, which often enhances prediction accuracy and robustness.
+Additionally, using cross-validation with different data splits will help ensure that our models generalize well to unseen data.
+
+Next, in terms of feature engineering, we can create new interaction and time-series features to capture more complex relationships in the data.
+Adding information such as geographic location, climate conditions, and building history will provide additional context for the models.
+We should also focus on selecting features that reflect seasonal and temporal patterns, as energy consumption is heavily influenced by these factors.
+
+Finally, for implementation and research, the models can be integrated into smart building systems for automated energy management.
+We can also enable real-time monitoring and mobile access to energy data, which makes it more actionable for building operators.
+It’s also important to test these models across different types of buildings and continuously improve them with new data to maintain accuracy and adaptability.
+
+Overall, by focusing on model optimization, advanced feature engineering, and real-world implementation, we can significantly enhance energy prediction systems, making them more accurate, efficient, and practical for smart buildings.
